@@ -13,7 +13,6 @@
 #include <iostream>
 #include <ranges>
 #include <sstream>
-#include <string>
 #include <variant>
 #include <vector>
 
@@ -21,13 +20,15 @@ namespace analyzer::metric::metric_impl {
 std::string NamingStyleMetric::Name() const { return kName; }
 
 MetricResult::ValueType NamingStyleMetric::CalculateImpl(const function::Function &f) const {
+    using namespace std::string_literals;    
+
     auto &functionName = f.name;
     bool hasUnderscore = functionName.find('_') != std::string::npos;
     bool hasHyphen = functionName.find('-') != std::string::npos;
     bool hasUpper = std::any_of(functionName.begin(), functionName.end(), [](char c) { return isupper(c); });
 
     if (hasHyphen) {
-        return "Unknown";
+        return "Unknown"s;
     }
 
     // Проверяем snake_case
@@ -36,25 +37,25 @@ MetricResult::ValueType NamingStyleMetric::CalculateImpl(const function::Functio
         bool allLower = std::all_of(functionName.begin(), functionName.end(),
                                     [](char c) { return islower(c) || c == '_' || isdigit(c); });
         if (allLower) {
-            return "Snake Case";
+            return "Snake Case"s;
         }
-        return "Unknown";
+        return "Unknown"s;
     }
 
     // Проверяем PascalCase/CamelCase
     if (hasUpper) {
         // Первая буква заглавная - PascalCase
         if (isupper(functionName[0])) {
-            return "Pascal Case";
+            return "Pascal Case"s;
         }
         // Первая буква строчная - camelCase
         else {
-            return "Camel Case";
+            return "Camel Case"s;
         }
     }
 
     // Все символы строчные без разделителей
-    return "Lower Case";
+    return "Lower Case"s;
 }
 
 }  // namespace analyzer::metric::metric_impl
