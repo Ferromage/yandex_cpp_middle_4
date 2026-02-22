@@ -22,7 +22,7 @@ std::string CodeLinesCountMetric::Name() const { return kName; }
 
 MetricResult::ValueType CodeLinesCountMetric::CalculateImpl(const function::Function &f) const {
     auto &function_ast = f.ast;
-
+    
     // Вспомогательная лямбда для извлечения номера строки из диапазона узла AST.
     // Формат узла в S-выражении: (node_type [start_line,start_column] [end_line,end_column] ...)
     // Эта функция ищет открывающую скобку "[" после заданной позиции и парсит первую координату — номер строки.
@@ -36,7 +36,7 @@ MetricResult::ValueType CodeLinesCountMetric::CalculateImpl(const function::Func
     // - конечная строка ищется по шаблону "] -"
     const int start_line = line_number(0);
     const int end_line = line_number(function_ast.find("] -"));
-    
+
     // Лямбда, проверяющая, является ли конкретная строка "кодовой", то есть не комментарием.
     auto is_code_line = [&](int line) {
         std::string line_marker = "[" + std::to_string(line) + ",";

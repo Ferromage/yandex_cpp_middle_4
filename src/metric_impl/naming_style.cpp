@@ -26,8 +26,8 @@ MetricResult::ValueType NamingStyleMetric::CalculateImpl(const function::Functio
     bool hasUnderscore = functionName.find('_') != std::string::npos;
     bool hasHyphen = functionName.find('-') != std::string::npos;
     bool hasUpper = std::any_of(functionName.begin(), functionName.end(), [](char c) { return isupper(c); });
-
-    if (hasHyphen) {
+    
+    if (hasHyphen) { 
         return "Unknown"s;
     }
 
